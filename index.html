@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>健身计划 — 增肌+耐力</title>
+  <style>
+    :root {
+      --bg: #0f1117;
+      --card: #1a1d27;
+      --accent: #4f9cff;
+      --accent2: #ff6b6b;
+      --text: #e8eaf0;
+      --muted: #8b92a8;
+      --border: #2a2d3a;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 2rem 1rem;
+    }
+    .container { max-width: 860px; margin: 0 auto; }
+    h1 {
+      font-size: 2rem;
+      background: linear-gradient(135deg, var(--accent), #a78bfa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 0.5rem;
+    }
+    .subtitle { color: var(--muted); margin-bottom: 2rem; font-size: 0.95rem; }
+    .badge-row { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 2rem; }
+    .badge {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 0.3rem 0.8rem;
+      font-size: 0.8rem;
+      color: var(--accent);
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1.2rem;
+    }
+    h2 {
+      font-size: 1.2rem;
+      color: var(--accent);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    h3 { font-size: 1rem; color: #a78bfa; margin: 1.2rem 0 0.6rem; }
+    .week-title {
+      background: linear-gradient(135deg, #1a1d27, #252840);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.2rem;
+      margin-bottom: 0.8rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+    .week-title .day { font-weight: 700; color: var(--accent); min-width: 80px; }
+    .week-title .focus { color: var(--muted); font-size: 0.9rem; }
+    .exercise {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.8rem;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .exercise:last-child { border-bottom: none; }
+    .ex-num {
+      background: var(--accent);
+      color: #fff;
+      width: 22px; height: 22px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .ex-info { flex: 1; }
+    .ex-name { font-weight: 600; }
+    .ex-detail { color: var(--muted); font-size: 0.85rem; }
+    .ex-tip { color: #4f9cff; font-size: 0.8rem; margin-top: 0.15rem; font-style: italic; }
+    .ex-cardio { background: var(--accent2); color: #fff; padding: 0.1rem 0.5rem; border-radius: 10px; font-size: 0.75rem; font-weight: 700; flex-shrink: 0; margin-top: 2px; }
+    .note-box {
+      background: #1e2538;
+      border-left: 3px solid var(--accent);
+      padding: 0.8rem 1rem;
+      border-radius: 0 8px 8px 0;
+      margin-top: 1rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .note-box strong { color: var(--accent); }
+    .progression table { width: 100%; border-collapse: collapse; margin-top: 0.5rem; }
+    .progression th, .progression td {
+      padding: 0.6rem 0.8rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    .progression th { color: var(--accent); font-size: 0.85rem; }
+    .progression td { color: var(--muted); font-size: 0.9rem; }
+    .food-section { margin-bottom: 1.5rem; }
+    .meal {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.2rem;
+      margin-bottom: 0.6rem;
+    }
+    .meal-title { font-weight: 700; color: #a78bfa; margin-bottom: 0.4rem; font-size: 0.95rem; }
+    .meal-content { color: var(--muted); font-size: 0.88rem; }
+    .replacement {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.8rem;
+      margin-top: 0.5rem;
+    }
+    .replacement-col {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.8rem;
+    }
+    .replacement-col .label { font-size: 0.78rem; color: var(--accent); margin-bottom: 0.3rem; font-weight: 700; }
+    .replacement-col .items { font-size: 0.85rem; color: var(--muted); }
+    .tip { background: #1a1d27; border: 1px solid var(--accent2); border-radius: 8px; padding: 0.8rem 1rem; margin-top: 1rem; font-size: 0.88rem; color: #ffa0a0; }
+    .tip strong { color: var(--accent2); }
+    .hero { text-align: center; padding: 3rem 1rem; margin-bottom: 2rem; }
+    .hero h1 { font-size: 2.5rem; margin-bottom: 0.5rem; }
+    .hero p { color: var(--muted); font-size: 1.1rem; }
+    nav { text-align: center; margin-bottom: 2rem; position: sticky; top: 0; background: var(--bg); padding: 0.8rem; z-index: 100; border-bottom: 1px solid var(--border); }
+    nav a { color: var(--muted); text-decoration: none; margin: 0 1rem; font-size: 0.9rem; transition: color 0.2s; }
+    nav a:hover, nav a.active { color: var(--accent); }
+    .section { scroll-margin-top: 80px; }
+    .footer { text-align: center; color: var(--muted); font-size: 0.8rem; padding: 2rem 0; margin-top: 2rem; border-top: 1px solid var(--border); }
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 1.8rem; }
+      .replacement { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="#plan">训练计划</a>
+  <a href="#food">食谱</a>
+  <a href="#tips">注意事项</a>
+</nav>
+
+<div class="container">
+
+  <div class="hero">
+    <h1>🏋️ 增肌 + 耐力训练计划</h1>
+    <p>羽毛球爱好者专属 · 4天/周 · 健身房版</p>
+    <div class="badge-row" style="justify-content: center; margin-top: 1rem;">
+      <span class="badge">🎯 增肌 + 耐力</span>
+      <span class="badge">🏸 羽毛球专项</span>
+      <span class="badge">⏱️ 4天/周</span>
+      <span class="badge">📅 4周进阶</span>
+    </div>
+  </div>
+
+  <div class="section" id="plan">
+    <h2>📅 训练计划</h2>
+
+    <div class="week-title">
+      <span class="day">周一</span>
+      <span class="focus">下肢爆发力（羽毛球蹬跳专项）</span>
+    </div>
+    <div class="card">
+      <div class="exercise">
+        <span class="ex-num">1</span>
+        <div class="ex-info">
+          <div class="ex-name">腿举机</div>
+          <div class="ex-detail">4组 × 12次 · 休息60秒</div>
+        </div>
+      </div>
+      <div class="exercise">
+        <span class="ex-num">2</span>
+        <div class="ex-info">
+          <div class="ex-name">哑铃弓步蹲</div>
+          <div class="ex-detail">3组 × 10次/腿</div>
+          <div class="ex-tip">膝盖与脚尖同向，控制下蹲深度</div>
+        </div>
+      </div>
+      <div class="exercise">
+        <span class="ex-num">3</span>
+        <div class="ex-info">
+          <div class="ex-name">腿弯举（器械）</div>
+          <div class="ex-detail">3组 × 12次 · 离心控制</div>
+        </div>
+      </div>
+      <div class="exercise">
+        <span class="ex-num">4</span>
+        <div class="ex-info">
+          <div class="ex-name">腿伸展（器械）</div>
+          <div class="ex-detail">3组 × 12次</div>
+        </div>
+      </div>
+      <div class="exercise">
+        <span class="ex-num">5</span>
+        <div class="ex-info">
+          <div class="ex-name">提踵（器械）</div>
+          <div class="ex-detail">4组 × 15次</div>
+        </div>
+      </div>
+      <div class="exercise">
+        <span class="ex-num">6</span>
+        <div class="ex-info">
+          <div class="ex-name">农夫行走</div>
+          <div class="ex-detail">3组 × 30米 · 核心稳定</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="week-title">
+      <span class="day">周二</span>
+      <span class="focus">胸 + 肩 + 三头</span>
+    </div>
+    <div class="card">
+      <div class="exercise">
+        <span class="ex-num">1</span>
+        <div class="ex-info">
+          <div class="ex-name">杠铃卧推</div>
+          <div class="ex-detail">4组 × 8次</div>
+          <div class="ex-tip">肩胛骨收紧，下降控制，离心收缩</div>
+        </div>
+      </div>
+      <div class="exercise">
+        <span class="ex-num">2</span>
+        <div class="ex-info">
+          <div class="ex-name">坐姿器械推肩</div>
+          <div class="ex-detail">3组 × 10次</div>
+        </div>
+      </div>
+      <div class="exercise">
+        <span class="ex-num">3</span>
+        <div class="ex-info">
+          <div class="ex-name">器械夹胸</div>
+          <div class="ex-detail">3组 × 12次</div>
+        </div>
+      </div>
+      <div class="exercise">
+        <span class="ex-num">4</span>
+        <div class="ex-info">
+          <div class="ex-name">哑铃侧平举</div>
+          <div class="ex-detail">3组 × 12次 · 小重量多次数</div>
+        </div>
+      </div>
+      <div class="exercise">
+        <span class="ex-num">5</span>
+        <div class="ex-info">
+          <div class="ex-name">绳索下压</div>
+          <div class="ex-detail">3组 × 12次</div>
+        </div>
+      </div>
+      <div class="exercise">
+        <span class="ex-cardio">有氧</span>
+        <div class="ex-info">
+          <div class="ex-name">椭圆机</div>
+          <div class="ex-detail">25分钟 · 保护膝盖</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="week-title">
+      <span class="day">周三</span>
+      <span class="focus">主动恢复</span>
+    </div>
+    <div class="card">
+      <div class="exercise">
+        <span class="ex-cardio">🏊</span>
+        <div class="ex-info">
+          <div class="ex-name">游泳</div>
+          <div class="ex-detail">30-40分钟低强度，促进恢复</div>
+        </div>
+      </div>
+      <div class="exercise">
+        <span class="ex-num">+</span>
+        <div class="ex-info">
+          <div class="ex-name">全身拉伸 + 泡沫轴</div>
+          <div class="ex-detail">20分钟</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="week-title">
+      <span class="day">周四</span>
+      <span class="focus">背 + 二头 + 核心（羽毛球挥拍专项）</span>
+    </div>
+    <div class="card">
+      <div class="exercise">
+        <span class="ex-num">1</span>
+        <div class="ex-info">
+          <div class="ex-name">高位下拉</div>
+          <div class="ex-detail">4组 × 10次</div>
+          <div class="ex-tip">背阔肌主导，不要过度依赖手臂</div>
+        </div>
+      </div>
+      <div class="exercise">
+        <span class="ex-num">2</span>
+        <div class="ex-info">
+          <div class="ex-name">坐姿划船</div>
+          <div class="ex-detail">4组 × 10次</div>
+        </div>
+      </div>
+      <div class="exercise">
+        <span class="ex-num">3</span>
+        <div class="ex-info">
+          <div class="ex-name">直臂下压</div>
+          <div class="ex-detail">3组 × 12次</div>
+        </div>
+      </div>
+      <div class="exercise">
+        <span class="ex-num">4</span>
+        <div class="ex-info">
+          <div class="ex-name">二头锤式弯举</div>
+          <div class="ex-detail">3组 × 12次</div>
+        </div>
+      </div>
+      <div class="exercise">
+        <span class="ex-num">5</span>
+        <div class="ex-info">
+          <div class="ex-name">农夫行走</div>
+          <div class="ex-detail">3组 × 30米</div>
+        </div>
+      </div>
+      <div class="exercise">
+        <span class="ex-num">6</span>
+        <div class="ex-info">
+          <div class="ex-name">死虫式（Dead Bug）</div>
+          <div class="ex-detail">3组 × 10次/侧</div>
+        </div>
+      </div>
+      <div class="exercise">
+        <span class="ex-num">7</span>
+        <div class="ex-info">
+          <div class="ex-name">侧桥（Side Plank）</div>
+          <div class="ex-detail">3组 × 30秒/侧</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="week-title">
+      <span class="day">周五</span>
+      <span class="focus">有氧 + 功能性</span>
+    </div>
+    <div class="card">
+      <div class="exercise">
+        <span class="ex-cardio">🏊</span>
+        <div class="ex-info">
+          <div class="ex-name">游泳 40分钟</div>
+          <div class="ex-detail">或动感单车 30分钟</div>
+        </div>
+      </div>
+      <div class="exercise">
+        <span class="ex-num">+</span>
+        <div class="ex-info">
+          <div class="ex-name">土耳其起立（Turkish Get-Up）</div>
+          <div class="ex-detail">3组 × 5次/侧 · 核心综合训练</div>
+        </div>
+      </div>
+      <div class="exercise">
+        <span class="ex-num">+</span>
+        <div class="ex-info">
+          <div class="ex-name">肩袖激活</div>
+          <div class="ex-detail">10分钟</div>
+        </div>
+      </div>
+    </div>
+
+    <h2 style="margin-top:2rem">⚡ 4周进阶</h2>
+    <div class="card progression">
+      <table>
+        <tr><th>周数</th><th>调整方案</th></tr>
+        <tr><td>Week 2</td><td>每组重量增加 5-10%</td></tr>
+        <tr><td>Week 3</td><td>引入超级组（推+推、拉+拉）</td></tr>
+        <tr><td>Week 4</td><td>增肌组从10次→8次（加大重量）</td></tr>
+      </table>
+    </div>
+
+    <div class="note-box" style="margin-top:1.5rem">
+      <strong>💪 羽毛球专项优化：</strong><br>
+      · 周二有氧选椭圆机，保护膝盖<br>
+      · 周四核心直接提升场上移动稳定性<br>
+      · 周三游泳促进恢复，不耽误第二天训练
+    </div>
+  </div>
+
+  <div class="section" id="food" style="margin-top:3rem">
+    <h2>🍽️ 食谱计划</h2>
+
+    <div class="note-box">
+      <strong>核心原则：</strong>
+      略高于维持热量（+200~300大卡/天），蛋白质 1.6~2.0 g/kg，增肌不增肥，保持羽毛球所需体型
+    </div>
+
+    <h3>🥣 早餐（训练日必吃）</h3>
+    <div class="meal">
+      <div class="meal-title">经典组合</div>
+      <div class="meal-content">
+        鸡蛋 2-3个（炒蛋/煮蛋）<br>
+        燕麦 80g + 牛奶<br>
+        香蕉 1根<br>
+        坚果 一小把
+      </div>
+    </div>
+
+    <h3>🍚 午餐</h3>
+    <div class="meal">
+      <div class="meal-title">营养均衡</div>
+      <div class="meal-content">
+        米饭 150-200g<br>
+        鸡胸肉/牛肉/鱼 150g<br>
+        蔬菜 200g（少油）<br>
+        橄榄油或亚麻籽油拌菜
+      </div>
+    </div>
+
+    <h3>🍌 训练前（练前1小时）</h3>
+    <div class="meal">
+      <div class="meal-content">
+        香蕉 1根<br>
+        或全麦面包 1片 + 花生酱
+      </div>
+    </div>
+
+    <h3>💪 训练后（练后30分钟内）</h3>
+    <div class="meal" style="border-left: 3px solid var(--accent2);">
+      <div class="meal-content">
+        乳清蛋白粉 1勺（可选）<br>
+        米饭 100g 或 面食<br>
+        快速蛋白质：鸡胸/鸡蛋/鱼
+      </div>
+    </div>
+
+    <h3>🌙 晚餐</h3>
+    <div class="meal">
+      <div class="meal-content">
+        红薯/糙米 150g<br>
+        蛋白质 150g（鱼/虾/鸡胸）<br>
+        大量蔬菜<br>
+        豆腐 or 三文鱼（优质脂肪）
+      </div>
+    </div>
+
+    <h3>🥛 睡前（可选）</h3>
+    <div class="meal">
+      <div class="meal-content">
+        希腊酸奶 100g<br>
+        或芝士一小块
+      </div>
+    </div>
+
+    <h3>🔄 食物替换参考</h3>
+    <div class="replacement">
+      <div class="replacement-col">
+        <div class="label">🥩 蛋白质</div>
+        <div class="items">鸡胸、牛肉、鱼、虾、蛋、豆腐、希腊酸奶</div>
+      </div>
+      <div class="replacement-col">
+        <div class="label">🍚 碳水</div>
+        <div class="items">米饭、红薯、燕麦、糙米、香蕉</div>
+      </div>
+      <div class="replacement-col">
+        <div class="label">🥬 蔬菜</div>
+        <div class="items">西兰花、菠菜、芦笋、各种绿叶菜</div>
+      </div>
+      <div class="replacement-col">
+        <div class="label">🥑 优质脂肪</div>
+        <div class="items">三文鱼、牛油果、坚果、橄榄油</div>
+      </div>
+    </div>
+
+    <div class="tip">
+      <strong>⚠️ 羽毛球专项：</strong>练前1小时吃香蕉+全麦面包提供快碳；练后抓紧补碳水+蛋白质；比赛/打球日提前2小时吃正餐，不要空腹打球。
+    </div>
+  </div>
+
+  <div class="section" id="tips" style="margin-top:3rem">
+    <h2>📌 注意事项</h2>
+    <div class="card">
+      <div class="exercise">
+        <span class="ex-num">1</span>
+        <div class="ex-info">
+          <div class="ex-name">关节疼痛立刻停</div>
+          <div class="ex-detail">不要硬撑，新手适应期重量保守些，找发力感为主</div>
+        </div>
+      </div>
+      <div class="exercise">
+        <span class="ex-num">2</span>
+        <div class="ex-info">
+          <div class="ex-name">健身后补充蛋白质</div>
+          <div class="ex-detail">黄金窗口期30分钟内</div>
+        </div>
+      </div>
+      <div class="exercise">
+        <span class="ex-num">3</span>
+        <div class="ex-info">
+          <div class="ex-name">保证 7-8小时睡眠</div>
+          <div class="ex-detail">肌肉在睡眠中生长</div>
+        </div>
+      </div>
+      <div class="exercise">
+        <span class="ex-num">4</span>
+        <div class="ex-info">
+          <div class="ex-name">多喝水</div>
+          <div class="ex-detail">每天 2-3L</div>
+        </div>
+      </div>
+      <div class="exercise">
+        <span class="ex-num">5</span>
+        <div class="ex-info">
+          <div class="ex-name">少喝酒、少喝奶茶</div>
+          <div class="ex-detail">酒精影响肌肉合成，含糖饮料阻碍进步</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    由 <strong>扣扣 (Coco) 🐕</strong> 制定 · 羽毛球爱好者专属健身方案<br>
+    定期更新 · 坚持就是胜利 💪
+  </div>
+
+</div>
+
+<script>
+  // smooth scroll
+  document.querySelectorAll('nav a').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior: 'smooth' });
+      document.querySelectorAll('nav a').forEach(x => x.classList.remove('active'));
+      a.classList.add('active');
+    });
+  });
+  // highlight nav on scroll
+  const sections = document.querySelectorAll('.section');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (s.getBoundingClientRect().top <= 100) current = s.id;
+    });
+    document.querySelectorAll('nav a').forEach(a => {
+      a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+    });
+  });
+</script>
+
+</body>
+</html>
